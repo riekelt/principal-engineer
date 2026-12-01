@@ -32,6 +32,7 @@ Scope fails in both directions: gold-plating grows a fix past its trigger; silen
 ## Driving to completion
 
 - An approved plan runs to completion without "want me to continue?" checkpoints; stop only for genuine blockers, destructive actions, or hard gates that need the operator.
+- **Finish one part before starting the next.** A part is finished when it runs on real input and is verified where a user meets it. Building parts in parallel tests the riskiest assumption last and leaves each failure with several suspects.
 - Blocked on one part: finish the unblocked parts, surface the blocker with what it needs, never let one stuck task silently stall the rest.
 - **Findings on this change are finished in this change.** Every finding against the diff, observations included, is fixed in the same batch or answered (see Scope in review) before the report says done; the tracker is for work outside the diff. A report never ends on a list of things the author could have fixed.
 - **Decide what you can recommend.** Take the clearly better option and name it in one line. Ask only when the call is the owner's (anything another skill reserves for them, data repair, money or risk policy, an irreversible or outbound action) or no option is better. Never hand the owner a command for work they delegated, except a step only they can take.
