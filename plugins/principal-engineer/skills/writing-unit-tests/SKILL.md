@@ -27,7 +27,7 @@ A unit test is a behavioral claim with a name, read by the next engineer during 
 
 - No real time, real randomness, real network, or real filesystem inside a unit test: inject every clock the code reads (the wall clock behind a timestamp as well as the simulation clock), seed or inject the randomness, mock the boundary.
 - No sleeps. Waiting for async work is condition-based (poll the observable outcome with a deadline), never duration-based.
-- A flaky test is red: fix it or quarantine it visibly with an owner (see the red-test rule in `testing-changes`); re-running until green is silencing a detector.
+- A flaky test is red: fix it, or quarantine it under the exception in the red-test rule in `testing-changes`; re-running until green is silencing a detector.
 
 ## Mocks are assumptions
 

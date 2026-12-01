@@ -37,7 +37,16 @@ The gates (the verify command, the suite, the build) prove the repository holds;
 
 ## Failing gates you own
 
-Attribute the origin first, then fix the test regardless of whose it is. "Pre-existing" is a footnote in the report, never an excuse in the gate. The one exception is procedural: a pre-existing red on the main branch that blocks an unrelated green fix gets surfaced with an offer to merge the green fix anyway, decided by the operator.
+Attribute the origin first, then fix the test regardless of whose it is. "Pre-existing" is a footnote in the report, never an excuse in the gate. Two exceptions. An intermittent test outside the change's path does not hold the merge: it is quarantined, not rerun (the red-test rule in `testing-changes`). A deterministic pre-existing red on the main branch that blocks an unrelated green fix gets surfaced with an offer to merge the green fix anyway, decided by the operator.
+
+## Verification cost
+
+- **Targeted during work, once per batch.** Run the tests covering the change and its blast radius at the end of the batch, not after every step, and the whole suite only when it is the declared verify command. Red-before-green and planted-violation runs come in addition.
+- **One full run when a batch lands on main**, as its own job: code that reads a changed rule is often in files the change never touched, and only the full suite tests it.
+- **A merge does not re-verify.** When main moved only in files the change does not touch, merge without rebuilding or retesting; a real conflict gets one build and the suites covering the conflicted files.
+- **Every run has a time budget**, and a brief states one for each run it hands off. A run that outlives it is stopped and rescoped; a hang is a result.
+- **Rerun a loaded failure once, quiet.** A UI or timing failure on a loaded machine counts only after one quiet rerun; report both runs, and track a test that passes quiet as load-sensitive. Never run a gate beside another build on the same build output or device.
+- **Report measured reds only.** A red count comes from a run, never from a theory of what would fail.
 
 ## Common mistakes
 

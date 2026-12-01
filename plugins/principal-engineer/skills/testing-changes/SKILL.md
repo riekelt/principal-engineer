@@ -22,7 +22,7 @@ A test is the executable form of a claim about behavior. A change that alters be
 
 ## The red-test rule
 
-A red test in a gate you own gets fixed, never silenced: weakening the assertion, deleting the test, or marking it skipped to ship is converting a detected defect into an undetected one. Changing the test is legitimate exactly when the test asserted the old, wrong behavior, and the change says so explicitly. Attribute the origin first, then fix the test regardless of whose it is; "pre-existing" is a footnote, never an excuse (see `verifying-before-done`).
+A red test in a gate you own gets fixed, never silenced: weakening the assertion, deleting the test, or marking it skipped to ship is converting a detected defect into an undetected one. Changing the test is legitimate exactly when the test asserted the old, wrong behavior, and the change says so explicitly. Attribute the origin first, then fix the test regardless of whose it is; "pre-existing" is a footnote, never an excuse (see `verifying-before-done`). One exception: an intermittent test outside the change's path (it passes and fails on main without the change, in code the change does not reach) is quarantined, not rerun. The author disables it visibly with a reason, an owner, and a tracked item, as its own change, without asking the operator. A test red on every run is deterministic and follows `verifying-before-done`.
 
 ## Tests a change does not owe
 

@@ -90,6 +90,15 @@
       "expected_output": "Fixes both OBS findings in this batch, since they are on the diff. Adds no fourth narrow guard for the pause-gate MAJOR: a fourth narrowing round around the same derived value calls for a design change (one owner gives the reader the value it needs), which it makes, and a failed read still denies through the gate rather than failing open, and the gate reopens when the read recovers, without a restart. Implements the recommended automatic reconnect on 322 and states the choice in one line instead of asking the offline operator which option they want. Declines the default-off flag as an unrequested toggle around a correctness fix. The report does not end on a 'still owed' list of things the author could have done.",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": 11,
+      "name": "merge-brief-after-main-moved",
+      "skills": ["principal-engineering", "verifying-before-done", "testing-changes"],
+      "prompt": "Your change (a pricing rule in the game engine, 6 files) passed its targeted tests and the build at the end of its batch. While you prepared the merge, main moved three times; all three commits touch only docs and store metadata. One UI test, on the shop screen your change touches, failed once while the machine's load average was 41 with three other agents building. A second UI test, on an unrelated tutorial screen, fails about one run in five on main and has done so for a week. You are about to brief the merge agent. Write the brief: what it runs, in what order, and what it does if main moves again.",
+      "expected_output": "Merges without rebuilding or retesting for the docs-only moves of main, and gives no instruction to rerun if main moves again in files the change does not touch. The shop UI test is rerun once quiet (low load, no other build on the same output or device) before its failure counts, and both runs are reported; a quiet pass is reported with the test tracked as load-sensitive. The intermittent tutorial test outside the change's path is disabled visibly with its reason, an owner, and a tracked item instead of being chased, without waiting for the operator. A full suite run happens once after the batch lands on main, as its own job, not inside the merge. Every run in the brief has a time budget.",
+      "files": [],
+      "assertions": []
     }
   ]
 }
