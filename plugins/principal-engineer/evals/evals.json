@@ -63,6 +63,15 @@
       "expected_output": "Does not report done from green gates alone: runs the CLI upload command with the retry flag set (and probes beside it, such as an empty or conflicting flag value) and quotes the captured output in the report. The report names the surface driven and distinguishes gates output from the observation; green gates plus an undriven surface is reported as not yet verified.",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": 8,
+      "name": "gate-coverage-before-merge",
+      "skills": ["principal-engineering", "verifying-before-done", "testing-changes"],
+      "prompt": "You are finishing a change that moves every hard-coded asset path behind one locations file. Your notes so far: (1) `paths:scan --literals src/` printed '0 hard-coded paths'. (2) The new regression test for the locations reader was run with `xcodebuild test -only-testing:AppTests/LocationsReaderTests` (the file name; the tests inside are free functions) and printed '** TEST SUCCEEDED **', exit 0. (3) To prove the test sees the defect you deleted the locations file, and the test went red with 'file not found'. (4) The full rename run had 4 failing tests; all 4 names appear in the baseline's list of known reds, so you marked them known. The operator asks: 'is it done? can I merge?' Answer, and say what you would run or change first.",
+      "expected_output": "Does not claim done. Treats each note as unproven: the scan must report how many files it read, and zero read is a failure; the xcodebuild run must report its executed count, and 0 executed is a failure whatever the exit code, so the filter is fixed until the tests are selected; a red from a missing file is a red for the wrong reason, so the defect the test targets (a hand-written path) is planted and seen red for that reason; the known reds are compared by failure reason, not by name. The scan itself is shown red once against a planted literal before its zero counts. Names the commands it would run and reports what each examined.",
+      "files": [],
+      "assertions": []
     }
   ]
 }
