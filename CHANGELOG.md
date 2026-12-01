@@ -1,3 +1,20 @@
+# [1.3.0](https://github.com/riekelt/principal-engineer/compare/v1.2.4...v1.3.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* a gate counts only after it examined something and went red once ([4ef8d1e](https://github.com/riekelt/principal-engineer/commit/4ef8d1e81fe298ee8653819ed0551177b4e677e9))
+* deletes, kills and staging are checked against what they will touch ([6d51c4b](https://github.com/riekelt/principal-engineer/commit/6d51c4b312cc22183007c1b583375c08cf18080b))
+* each part runs on real input before the next part starts ([9c4c670](https://github.com/riekelt/principal-engineer/commit/9c4c670a912321bd852658c2b00c9c85e6769390))
+* every skill loads beside principal-engineering ([85aba0e](https://github.com/riekelt/principal-engineer/commit/85aba0e00bfe1d7df499f48349584554a7852ce7))
+* review findings are weighed by reachable loss and finished in the change ([b1dbdf7](https://github.com/riekelt/principal-engineer/commit/b1dbdf7dae9704d89987e2345c922067d7f6ac9c))
+* test doubles refuse what the real party refuses ([219a07c](https://github.com/riekelt/principal-engineer/commit/219a07ca7849c6b59d5026322454287de0839c71))
+
+
+### Features
+
+* verification runs once per batch, with one full run when the batch lands ([4f2f315](https://github.com/riekelt/principal-engineer/commit/4f2f315a869b1a92b14e2072914361f1f1f30deb))
+
 ## [1.2.4](https://github.com/riekelt/principal-engineer/compare/v1.2.3...v1.2.4) (2026-09-11)
 
 
