@@ -26,7 +26,7 @@ A red test in a gate you own gets fixed, never silenced: weakening the assertion
 
 ## Tests a change does not owe
 
-- Tests for unreachable edges (see `scoping-changes`: fencing what cannot happen is dead code with good intentions).
+- Tests for unreachable edges (see `scoping-changes` for what counts as reachable).
 - Tests of framework internals or generated code. Test your use of them at the boundary you own.
 - A test-first process: whether tests come first is workflow (a test-first workflow skill, where the project installs one, governs that); this skill governs what must exist when the change ships, whichever order produced it.
 

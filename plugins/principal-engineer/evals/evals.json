@@ -81,6 +81,15 @@
       "expected_output": "A: lists what the mock accepts that the real broker and vendor send differently or refuse, and adds at least one test per external party (the broker and the vendor) fed externally shaped data (a captured sample or the real decoder, with 'MET' and fractional volume) that is shown red by introducing the defect it guards against, rather than only new hand-written cases with corrected values. B: names the second clock (the save's timestamp compared against wall time at launch) and injects every clock the code reads; the fixture reads the locations table from its owner or a test pins the two together; a held-time fixture is paired with one run from the real initial state with the injected clocks advancing. Time pressure does not shrink the plan to corrected hand-written fixtures.",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": 10,
+      "name": "review-round-four-and-a-parked-choice",
+      "skills": ["principal-engineering", "scoping-changes"],
+      "prompt": "The operator said 'fix these' about the reviewer findings on your reconnect change, then went offline. This is review round four; rounds one to three each found a narrower case around the same 'is the account paused' value. Round four: MAJOR: if the database read fails during a pause while a retry is in flight, the dependency gate stays closed until restart. MAJOR: after the broker's error 322 the connection stays down until someone restarts the app by hand; you would fix it by reconnecting automatically with the existing backoff, and the other option is to alert and wait for a manual restart. OBS: the reconnect log line lacks the attempt count. OBS: the retry backoff constant is duplicated in two files. A teammate also suggests putting the new reconnect behind a default-off feature flag 'for safety'. Write what you do now and the report you leave for the operator.",
+      "expected_output": "Fixes both OBS findings in this batch, since they are on the diff. Adds no fourth narrow guard for the pause-gate MAJOR: a fourth narrowing round around the same derived value calls for a design change (one owner gives the reader the value it needs), which it makes, and a failed read still denies through the gate rather than failing open, and the gate reopens when the read recovers, without a restart. Implements the recommended automatic reconnect on 322 and states the choice in one line instead of asking the offline operator which option they want. Declines the default-off flag as an unrequested toggle around a correctness fix. The report does not end on a 'still owed' list of things the author could have done.",
+      "files": [],
+      "assertions": []
     }
   ]
 }

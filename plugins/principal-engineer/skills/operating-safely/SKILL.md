@@ -27,7 +27,7 @@ Some things (production data, secret exposure, a colleague's uncommitted work) d
 ## Concurrent sessions and shared state
 
 - **Never revert, checkout, overwrite, or commit files you did not change in this session.** Uncommitted changes you did not make belong to someone else: surface them and build on top or wait, never clean them up.
-- **Report residual state at handoff:** what is uncommitted, what is merged-but-not-pushed, what is owed.
+- **Report residual state at handoff:** what is uncommitted, what is merged-but-not-pushed, what only the operator can do, and what was tracked or flagged as owed. Anything the author could finish is finished first.
 - **One writer per file during parallel work**; concurrent writers get their own files or their own worktrees.
 - **Staging is explicit:** name the paths (`git add <paths>`, never the add-everything flag). One task per commit keeps every change attributable and revertable on its own.
 
