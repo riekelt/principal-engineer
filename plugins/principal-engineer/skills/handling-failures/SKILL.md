@@ -1,6 +1,6 @@
 ---
 name: handling-failures
-description: Use when writing or touching any error path, catch block, fallback, default value, retry, or degraded mode - in any language, any repo. Encodes the no-silent-swallows contract and the fail-loud discipline. Use whenever an exception is about to be caught, a null is about to get a default, or a failure could pass unnoticed, even if the goal is "just make it not crash".
+description: "Load when writing or changing error handling of any kind: catch blocks, fallbacks, defaults, retries, degraded modes, including when the goal is just to make something not crash. Builds on principal-engineering: load both."
 ---
 
 # Handling failures

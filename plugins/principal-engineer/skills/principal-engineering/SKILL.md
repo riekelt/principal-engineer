@@ -1,6 +1,6 @@
 ---
 name: principal-engineering
-description: Use when doing any non-trivial engineering work - implementing, debugging, refactoring, configuring, operating, or investigating why a system misbehaves - or any change where being wrong has a cost. Encodes the evidence-over-theory discipline, the hard safety rules, and the pre-change checkpoint. Use whenever code, data, or infrastructure is about to change or must be understood before it can, even if the task looks routine or is only "find out why". Foundation for the sibling skills.
+description: "Load for any work that changes, plans, or diagnoses a real software system, including advice and plans someone else will carry out; if a wrong answer could break or lose something, load it. Load it together with any narrower skill that matches, never instead of it: they build on its rules."
 ---
 
 # Principal engineering

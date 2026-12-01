@@ -1,6 +1,6 @@
 ---
 name: adding-dependencies
-description: "Use when about to add, update, vet, or remove a dependency - a package, library, SDK, GitHub action, base image, or vendored code - or when a project's dependency posture needs declaring. Encodes the exhaust-what-you-have ladder, the vetting questions, and pin-and-prove updating. Use even for a tiny utility package: that is exactly how the tree grows."
+description: "Load when adding, updating, vetting, or removing a dependency of any size: a package, library, SDK, CI action, or base image. Builds on principal-engineering: load both."
 ---
 
 # Adding dependencies

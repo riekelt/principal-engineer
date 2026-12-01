@@ -1,6 +1,6 @@
 ---
 name: testing-changes
-description: Use when deciding what tests a change needs - a feature, a bug fix, a refactor, any behavior change - or when reviewing whether a diff's tests are sufficient. Encodes tests-change-with-behavior, the bug-regression pattern, and assertion discrimination. Use whenever behavior changes and the test diff is empty, especially when the change is "too small to test".
+description: "Load when deciding which tests a change needs or whether a diff's tests are enough: features, bug fixes, refactors, any behavior change, however small. Builds on principal-engineering: load both."
 ---
 
 # Testing changes

@@ -1,6 +1,6 @@
 ---
 name: scoping-changes
-description: Use when deciding how big a fix should be, when scope is drifting mid-task, when a plan is being quietly trimmed to fit, or when "while you're at it" appears in any form. Encodes size-to-trigger, decompose-not-descope, and drive-to-completion. Use whenever the work is about to grow past its cause or shrink below its promise.
+description: "Load when the real question is how much work belongs in a change or in what order, however it is phrased: what a fix should cover, extra requests, abstractions before they are needed, what to build first, shipping part of a plan, or a review that keeps growing. Builds on principal-engineering: load both."
 ---
 
 # Scoping changes

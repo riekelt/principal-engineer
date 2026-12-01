@@ -1,6 +1,6 @@
 ---
 name: verifying-before-done
-description: "Use when about to say \"done\", \"fixed\", \"passing\", or \"shipped\", or when reporting the outcome of any change. Encodes verification as the definition of done: drive the change at its surface, run the verify command, report faithfully, distrust green suites, own failing gates. Use before every completion claim, even when the change was small and obviously correct, which is when this is skipped."
+description: "Load before saying or writing that work is done, fixed, passing, or shipped, such as in a status update or when closing a ticket, and when reporting the outcome of any change. Builds on principal-engineering: load both."
 ---
 
 # Verifying before done

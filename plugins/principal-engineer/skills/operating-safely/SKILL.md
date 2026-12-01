@@ -1,6 +1,6 @@
 ---
 name: operating-safely
-description: Use when an action touches live systems, shared state, or things that do not come back - deleting, overwriting, restarting, killing processes, editing shared config, handling secrets, or working beside concurrent sessions. Encodes the destructive-op guards, secrets hygiene, and concurrent-session safety. Use before the destructive command, not after, even when the command looks routine.
+description: "Load before any action on a live system or on something that does not come back: production data or schema changes, migrations, deletes, restarts, shared config, secrets. Builds on principal-engineering: load both."
 ---
 
 # Operating safely
