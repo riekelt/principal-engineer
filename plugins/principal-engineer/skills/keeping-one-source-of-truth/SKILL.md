@@ -24,7 +24,7 @@ Every fact about the system lives in exactly one place, and every other part of 
 ## Boundaries
 
 - Caches and read models are legitimate derived copies when their derivation is automatic and their staleness is bounded and observable. The rule bans copies a person keeps in sync by hand.
-- Test fixtures may freeze a copy of reality on purpose; the word fixture is the label that says so.
+- Test fixtures may freeze a copy of reality on purpose; the word fixture is the label that says so. Where the copy restates a fact the repository owns (a location table, a config shape), the fixture reads it from the owner, or a test pins the two together.
 - Documentation follows the same rule (an index routes, never decides); the technical-writer plugin's `technical-writing` skill carries that side where installed.
 
 ## Common mistakes

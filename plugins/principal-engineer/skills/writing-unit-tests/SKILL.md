@@ -15,7 +15,7 @@ A unit test is a behavioral claim with a name, read by the next engineer during 
 
 - Test through the public contract of the unit. A refactor that preserves behavior should not break tests; when it does, the tests were asserting the implementation.
 - Do not assert call sequences, internal state, or that method A called method B, unless the interaction IS the contract (a required side effect on a boundary).
-- Never derive the expected value from the production arithmetic, neither by reimplementing the formula nor by invoking the shared helper that computes it. Expected values are literals worked out independently (by hand, from a spec, from real data), with the derivation in a comment.
+- Never derive the expected value from the production arithmetic, neither by reimplementing the formula nor by invoking the shared helper that computes it. Expected values are literals worked out independently (by hand, from a spec, from real data), with the derivation in a comment. Assert the rule the code must keep, never a capture of what it produced today.
 
 ## One behavior per test, named as the claim
 
@@ -25,7 +25,7 @@ A unit test is a behavioral claim with a name, read by the next engineer during 
 
 ## Determinism
 
-- No real time, real randomness, real network, or real filesystem inside a unit test: inject the clock, seed or inject the randomness, mock the boundary.
+- No real time, real randomness, real network, or real filesystem inside a unit test: inject every clock the code reads (the wall clock behind a timestamp as well as the simulation clock), seed or inject the randomness, mock the boundary.
 - No sleeps. Waiting for async work is condition-based (poll the observable outcome with a deadline), never duration-based.
 - A flaky test is red: fix it or quarantine it visibly with an owner (see the red-test rule in `testing-changes`); re-running until green is silencing a detector.
 
@@ -33,7 +33,9 @@ A unit test is a behavioral claim with a name, read by the next engineer during 
 
 - Mock the boundaries you do not own (network, clock, filesystem, third-party services); prefer real collaborators for code you do own within the unit's reach. For owned wrappers around unowned resources (your repository class fronting the database), mock at the seam where owned code last touches the unowned resource, and keep the test data role-named and visible either way. Every mock hardcodes an assumption about a contract; a stale mock is how a suite stays green while the real integration is broken.
 - When a test is mostly mock wiring, it is testing the mocks. Either widen the unit to something with real behavior or accept that this seam needs an integration test instead (and say which).
-- Fixtures are labeled snapshots of reality: minimal, role-named for their part in the scenario, updated deliberately when the contract changes, never regenerated blindly to make red go green.
+- **A double refuses what the real party refuses.** A fake that accepts more than the real thing hides exactly those defects, so list what each would reject in production (a shape, a precision, a missing field). Each external boundary gets at least one test fed real-shaped data, such as a captured sample, shown red against the defect it guards.
+- **Inject where production reads.** A fake the code under test never reads makes every assertion vacuous; confirm the production path consumes the injected object.
+- Fixtures are labeled snapshots of reality: minimal, role-named for their part in the scenario, updated deliberately when the contract changes, never regenerated blindly to make red go green. A fact the repository owns is read from its owner or pinned to it by a test (`keeping-one-source-of-truth`). A fixture that pauses time or starts past the interesting state gets a companion run from the real initial state, clocks moving.
 
 ## Assertions and failure paths
 

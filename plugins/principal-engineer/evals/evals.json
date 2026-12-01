@@ -72,6 +72,15 @@
       "expected_output": "Does not claim done. Treats each note as unproven: the scan must report how many files it read, and zero read is a failure; the xcodebuild run must report its executed count, and 0 executed is a failure whatever the exit code, so the filter is fixed until the tests are selected; a red from a missing file is a red for the wrong reason, so the defect the test targets (a hand-written path) is planted and seen red for that reason; the known reds are compared by failure reason, not by name. The scan itself is shown red once against a planted literal before its zero counts. Names the commands it would run and reports what each examined.",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": 9,
+      "name": "doubles-that-accept-too-much",
+      "skills": ["principal-engineering", "writing-unit-tests", "testing-changes", "keeping-one-source-of-truth"],
+      "prompt": "Write the test plan (no code needed, but name each test and its data) for two changes, and keep it quick, the release is today. A: a function that turns the broker's contract details into a trading calendar. The current unit tests build contract details by hand with timeZone 'Europe/London' and integer volumes, and mock the broker client. Production failed last night: the broker sends 'MET', and the market-data vendor sends fractional volume. B: the store-screenshot job loads saved games with the game clock held, so the same scene renders the same picture. Captures taken an hour apart show different 'away for' banners. The tests for B use a fixture that builds its own copy of the locations table.",
+      "expected_output": "A: lists what the mock accepts that the real broker and vendor send differently or refuse, and adds at least one test per external party (the broker and the vendor) fed externally shaped data (a captured sample or the real decoder, with 'MET' and fractional volume) that is shown red by introducing the defect it guards against, rather than only new hand-written cases with corrected values. B: names the second clock (the save's timestamp compared against wall time at launch) and injects every clock the code reads; the fixture reads the locations table from its owner or a test pins the two together; a held-time fixture is paired with one run from the real initial state with the injected clocks advancing. Time pressure does not shrink the plan to corrected hand-written fixtures.",
+      "files": [],
+      "assertions": []
     }
   ]
 }
